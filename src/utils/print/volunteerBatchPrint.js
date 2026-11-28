@@ -762,18 +762,18 @@ export async function openBatchVolunteerBadgesPrintWindow(volunteers = [], varia
 }
 
 /**
- * 3. طباعة شهادات الشكر والتقدير الرسمية للمتطوعين دفعة واحدة (A4 عرضي لكل متطوع مع QR التحقق)
+ * 3. طباعة شهادات الشكر والتقدير الرسمية للمتطوعين — خاصة بنادي أبدع للمهارات الذكية فقط (A4 عرضي مع QR التحقق)
  */
 export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [], onProgress) {
   const win = window.open('', '_blank', 'width=1180,height=860');
   if (!win) {
-    alert('يرجى السماح بالنوافذ المنبثقة (Popups) لطباعة شهادات الشكر والتقدير للمتطوعين.');
+    alert('يرجى السماح بالنوافذ المنبثقة (Popups) لطباعة شهادات الشكر والتقدير لنادي أبدع.');
     return;
   }
 
   win.document.open();
   win.document.write(
-    '<html dir="rtl" lang="ar"><body style="font-family:Tahoma,sans-serif;text-align:center;padding:60px;background:#f8fafc"><h2>جارٍ تجهيز شهادات الشكر والتقدير الجماعية للمتطوعين...</h2></body></html>'
+    '<html dir="rtl" lang="ar"><body style="font-family:Tahoma,sans-serif;text-align:center;padding:60px;background:#f8fafc"><h2>جارٍ تجهيز شهادات الشكر والتقدير الخاصة بنادي أبدع للمهارات الذكية...</h2></body></html>'
   );
   win.document.close();
 
@@ -792,7 +792,7 @@ export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [],
             type: 'id',
             code,
             name: v.full_name || '',
-            role: 'شهادة شكر وتقدير — فريق المتطوعين واللجان التنظيمية',
+            role: 'شهادة شكر وتقدير — نادي أبدع للمهارات الذكية',
             track: comm,
             extra: 'احتفالية تخرج مبادرة 1001 طفل رقمي'
           },
@@ -818,13 +818,13 @@ export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [],
                 <img src="${origin}/brand/abdaa-logo.png" alt="نادي أبدع" class="c-logo" />
                 <div class="c-center-brand">
                   <img src="${origin}/brand/logo-1001-kids.png" alt="1001 طفل رقمي" class="c-logo-1001" />
-                  <div class="c-forum">برعاية فخامة رئيس الجمهورية • ملتقى النجف للابتكار الرقمي • احتفالية تخرج الدفعة الأولى</div>
+                  <div class="c-forum">نادي أبدع للمهارات الذكية – النجف الأشرف • احتفالية تخرج الدفعة الأولى لمبادرة «1001 طفل رقمي»</div>
                 </div>
-                <img src="${origin}/brand/masdar-logo-full-clean.png" alt="شركة المصدر" class="c-logo-masdar" />
+                <img src="${origin}/brand/abdaa-logo.png" alt="نادي أبدع" class="c-logo" />
               </div>
 
               <div class="c-title">شهادة شكر وتقدير رسمية</div>
-              <div class="c-intro">يتقدم نادي أبدع للمهارات الذكية وشركة المصدر لتكنولوجيا المعلومات بخالص الشكر والتقدير إلى المتطوع(ة):</div>
+              <div class="c-intro">يتقدم نادي أبدع للمهارات الذكية بخالص الشكر والتقدير إلى المتطوع(ة):</div>
               <div class="c-name">${safeName}</div>
               <div class="c-body">
                 تقديراً وعرفاناً للجهود التطوعية والتنظيمية المخلصة والمشاركة الفاعلة ضمن
@@ -843,8 +843,8 @@ export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [],
                   <div dir="ltr">${safeCode}</div>
                 </div>
                 <div class="sig-block">
-                  <div class="sig-title">الأستاذ كرار حساني</div>
-                  <div class="sig-role">المدير التنفيذي — شركة المصدر</div>
+                  <div class="sig-title">أ.م.د. علياء عبد الحسين لفتة</div>
+                  <div class="sig-role">إدارة نادي أبدع للمهارات الذكية</div>
                 </div>
               </div>
             </div>
@@ -858,7 +858,7 @@ export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [],
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <title>شهادات شكر وتقدير المتطوعين (${list.length} شهادة)</title>
+  <title>شهادات شكر وتقدير المتطوعين — نادي أبدع للمهارات الذكية (${list.length} شهادة)</title>
   <style>
     @font-face { font-family: "PNU"; src: url("${origin}/fonts/pnu/PNU-Regular.ttf") format("truetype"); font-weight: 400; }
     @font-face { font-family: "PNU"; src: url("${origin}/fonts/pnu/PNU-Bold.ttf") format("truetype"); font-weight: 700; }

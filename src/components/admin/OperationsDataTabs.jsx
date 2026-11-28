@@ -339,7 +339,7 @@ export default function OperationsDataTabs({
                       className="px-3.5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 text-white font-black text-xs inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition"
                     >
                       <Award className="w-4 h-4" />
-                      <span>طباعة شهادات الشكر والتقدير ({volPrintTargets.length})</span>
+                      <span>شهادات شكر — نادي أبدع ({volPrintTargets.length})</span>
                     </button>
 
                     <button
@@ -349,7 +349,7 @@ export default function OperationsDataTabs({
                       className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 disabled:opacity-50 text-white font-alexandria font-black text-xs inline-flex items-center gap-1.5 shadow-md border border-sky-300/40 cursor-pointer transition"
                     >
                       <ScrollText className="w-4 h-4" />
-                      <span>كتاب شكر رسمي — شركة المصدر ({volPrintTargets.length})</span>
+                      <span>كتاب شكر — شركة المصدر ({volPrintTargets.length})</span>
                     </button>
                   </div>
 
@@ -447,7 +447,7 @@ export default function OperationsDataTabs({
                                   type="button"
                                   onClick={() => handleBulkPrintVolunteerCerts([v])}
                                   className="p-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 hover:text-white transition cursor-pointer"
-                                  title="طباعة شهادة شكر وتقدير رسمية (A4)"
+                                  title="طباعة شهادة شكر وتقدير — نادي أبدع فقط (A4)"
                                 >
                                   <Award className="w-3.5 h-3.5" />
                                 </button>
@@ -455,7 +455,7 @@ export default function OperationsDataTabs({
                                   type="button"
                                   onClick={() => handlePrintMasdarThanksLetter([v])}
                                   className="p-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white transition cursor-pointer"
-                                  title="طباعة كتاب شكر رسمي باسم شركة المصدر (A4)"
+                                  title="طباعة كتاب شكر رسمي — شركة المصدر فقط (خلفية بيضاء A4)"
                                 >
                                   <ScrollText className="w-3.5 h-3.5" />
                                 </button>

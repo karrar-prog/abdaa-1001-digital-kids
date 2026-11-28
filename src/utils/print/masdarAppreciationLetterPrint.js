@@ -82,19 +82,16 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
 
       return `
         <section class="letter-page" data-seq="${seqNum}">
-          <!-- الإطار الهندسي الرسمي المحيط بالصفحة -->
+          <!-- الإطار الرسمي الرصين بخلفية بيضاء صافية 100% -->
           <div class="outer-frame">
             <div class="inner-frame">
-              <!-- العلامة المائية الخفيفة بشعار شركة المصدر -->
-              <img src="${origin}/brand/masdar-logo-mark.png" alt="" class="watermark" />
-
-              <!-- 1. الترويسة الرسمية لشركة المصدر -->
+              <!-- 1. الترويسة الرسمية المستقلة لشركة المصدر -->
               <header class="letterhead">
                 <div class="lh-ar">
                   <div class="lh-country">جمهورية العراق</div>
                   <div class="lh-company">شركة المصدر</div>
                   <div class="lh-dept">لتكنولوجيا المعلومات وتطوير البرمجيات</div>
-                  <div class="lh-office">مكتب الإدارة التنفيذية • المبادرات المجتمعية</div>
+                  <div class="lh-office">مكتب الإدارة التنفيذية</div>
                 </div>
 
                 <div class="lh-logo-box">
@@ -122,7 +119,7 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
                   </div>
                 </div>
                 <div class="meta-left">
-                  <div class="doc-badge">وثيقة رسمية صادرة عن الإدارة التنفيذية</div>
+                  <div class="doc-badge">كتاب شكر وتقدير رسمي — صادر عن شركة المصدر</div>
                   <div class="vol-ref">الرقم التطوعي: <span dir="ltr">${safeVolCode}</span></div>
                 </div>
               </div>
@@ -144,7 +141,7 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
                   <span class="recipient-name">${safeName}</span>
                   <span class="recipient-honorific">المحترم(ة)</span>
                 </div>
-                <div class="recipient-role">عضو ${safeComm} — فريق المتطوعين المعتمد</div>
+                <div class="recipient-role">عضو ${safeComm} — فريق المتطوعين</div>
               </div>
 
               <!-- 5. نص الكتاب الرسمي الرصين -->
@@ -152,24 +149,20 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
                 <div class="greeting">تحية طيبة وبعد،،،</div>
 
                 <p>
-                  تثميناً للجهود الاستثنائية والعطاء التطوعي الصادق، تتقدم إدارة
-                  <strong>شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات</strong>
-                  بوافر الشكر وعظيم التقدير والامتنان لجنابكم الكريم، لما أبديتموه من تفانٍ ومهنيةٍ عاليةٍ
-                  وروحٍ تنظيميةٍ رفيعة خلال مشاركتكم الفاعلة ضمن
-                  <strong class="highlight-comm">«${safeComm}»</strong>
-                  في تنظيم وإنجاح <strong>احتفالية تخرج الدفعة الأولى لمبادرة «1001 طفل رقمي»</strong>،
-                  التي أُقيمت في قصر الثقافة بمحافظة النجف الأشرف بتاريخ <strong>27 تشرين الثاني 2026</strong>.
+                  تتقدم إدارة <strong>شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات</strong>
+                  بخالص الشكر ووافر التقدير والامتنان لجنابكم الكريم، تثميناً لجهودكم التطوعية الطيبة
+                  ومشاركتكم الفاعلة ضمن <strong class="highlight-comm">«${safeComm}»</strong>
+                  في تنظيم وإنجاح <strong>احتفالية تخرج الدفعة الأولى لمبادرة «1001 طفل رقمي»</strong>
+                  بتاريخ <strong>27 تشرين الثاني 2026</strong> في محافظة النجف الأشرف.
                 </p>
 
                 <p>
-                  لقد كان لإخلاصكم وانضباطكم وحسن أدائكم الأثر البالغ في إظهار هذا المحفل العلمي والتربوي
-                  بالصورة المشرفة التي تليق بأطفالنا المبدعين وبمحافظتنا العزيزة، وتفخر شركتنا بأن تكونوا
-                  شركاءً حقيقيين في صناعة هذا الإنجاز المجتمعي الرائد.
+                  إن ما أبديتموه من التزامٍ وتعاونٍ وروحٍ إيجابيةٍ يعكس صورةً مشرقةً للعمل التطوعي،
+                  ويسهم في دعم الطاقات الشابة وخدمة المجتمع، وتعتز شركتنا بمشاركتكم الكريمة معنا.
                 </p>
 
                 <p>
-                  سائلين المولى عزّ وجلّ أن يبارك في جهودكم المخلصة، وأن يمنّ عليكم بدوام التوفيق والسداد
-                  والمزيد من التقدم والعطاء خدمةً للمجتمع وبناءً لجيلٍ رقميٍّ واعد.
+                  نتمنى لكم دوام التوفيق والنجاح، ومزيداً من التقدم والعطاء في مسيرتكم العلمية والعملية.
                 </p>
 
                 <div class="closing">مع فائق التقدير والاحترام...</div>
@@ -181,16 +174,15 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
                   <div class="copies-box">
                     <div class="copies-head">نسخة منه إلى :</div>
                     <ul>
-                      <li>الأستاذ(ة) المعني(ة) — مع التقدير.</li>
-                      <li>قسم المبادرات والمسؤولية المجتمعية — للحفظ.</li>
-                      <li>الإضبارة التطوعية المعتمدة.</li>
+                      <li>المعني(ة) — مع التقدير.</li>
+                      <li>الإدارة التنفيذية / شركة المصدر — للحفظ.</li>
                     </ul>
                   </div>
                   <div class="qr-verify">
                     <img src="${qr}" alt="QR التوثيق الرسمي" />
                     <div class="qr-meta">
                       <div class="qr-title">توثيق إلكتروني رسمي</div>
-                      <div class="qr-sub" dir="ltr">${safeLetterNo}</div>
+                      <div class="qr-sub">${safeLetterNo}</div>
                       <div class="qr-sub">شركة المصدر • 2026</div>
                     </div>
                   </div>
@@ -359,58 +351,26 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       break-after: auto;
     }
 
-    /* الإطار المزدوج الفاخر بهوية شركة المصدر (كحلي + سماوي المصدر + خط ذهبي رفيع) */
+    /* الإطار المزدوج الرصين بخلفية بيضاء صافية 100% بهوية شركة المصدر */
     .outer-frame {
       width: 100%;
       height: 100%;
-      border: 2.2pt solid #0b1f3a;
-      padding: 2.2mm;
+      border: 1.8pt solid #0b1f3a;
+      padding: 2mm;
       position: relative;
       background: #ffffff;
-    }
-    .outer-frame::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 3.5mm;
-      background: linear-gradient(90deg, #0b1f3a 0%, #229ed9 50%, #0b1f3a 100%);
-    }
-    .outer-frame::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      left: 0;
-      height: 2.4mm;
-      background: linear-gradient(90deg, #0b1f3a 0%, #229ed9 50%, #0b1f3a 100%);
     }
     .inner-frame {
       width: 100%;
       height: 100%;
-      border: 0.9pt solid #c59b38;
-      padding: 6.5mm 10mm 5.5mm;
+      border: 0.8pt solid #229ed9;
+      padding: 7.5mm 10.5mm 6mm;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-    }
-    .watermark {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 112mm;
-      height: auto;
-      opacity: 0.045;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .inner-frame > *:not(.watermark) {
-      position: relative;
-      z-index: 1;
+      background: #ffffff;
     }
 
     /* الترويسة الرسمية لشركة المصدر */
@@ -419,74 +379,74 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 5mm;
-      padding-bottom: 3.2mm;
-      border-bottom: 2pt solid #0b1f3a;
+      padding-bottom: 3.5mm;
+      border-bottom: 1.8pt solid #0b1f3a;
       position: relative;
+      background: #ffffff;
     }
     .letterhead::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -4.2pt;
-      height: 1.4pt;
-      background: linear-gradient(90deg, #229ed9 0%, #c59b38 50%, #229ed9 100%);
+      bottom: -4pt;
+      height: 1pt;
+      background: #229ed9;
     }
-    .lh-ar { text-align: right; line-height: 1.38; }
+    .lh-ar { text-align: right; line-height: 1.4; }
     .lh-country { font-size: 8.8pt; font-weight: 700; color: #475569; }
-    .lh-company { font-size: 13pt; font-weight: 700; color: #0b1f3a; }
+    .lh-company { font-size: 13.2pt; font-weight: 700; color: #0b1f3a; }
     .lh-dept { font-size: 9pt; font-weight: 700; color: #0284c7; }
-    .lh-office { font-size: 8pt; font-weight: 500; color: #64748b; margin-top: 1px; }
+    .lh-office { font-size: 8.2pt; font-weight: 500; color: #64748b; margin-top: 1px; }
 
     .lh-logo-box {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1mm 2mm;
+      background: #ffffff;
     }
     .lh-logo {
-      height: 15.5mm;
+      height: 16.5mm;
       width: auto;
       object-fit: contain;
       display: block;
     }
 
-    .lh-en { text-align: left; line-height: 1.38; }
+    .lh-en { text-align: left; line-height: 1.4; }
     .lh-country-en { font-size: 7.6pt; font-weight: 700; color: #475569; letter-spacing: 0.6px; }
-    .lh-company-en { font-size: 11.2pt; font-weight: 700; color: #0b1f3a; letter-spacing: 0.4px; }
+    .lh-company-en { font-size: 11.4pt; font-weight: 700; color: #0b1f3a; letter-spacing: 0.4px; }
     .lh-dept-en { font-size: 8.2pt; font-weight: 700; color: #0284c7; }
-    .lh-office-en { font-size: 7.4pt; font-weight: 500; color: #64748b; margin-top: 1px; }
+    .lh-office-en { font-size: 7.5pt; font-weight: 500; color: #64748b; margin-top: 1px; }
 
-    /* شريط العدد والتاريخ */
+    /* شريط العدد والتاريخ (خلفية بيضاء صافية بدون تظليل) */
     .meta-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 3.2mm;
-      padding: 2mm 3.2mm;
-      background: #f8fafc;
-      border: 0.6pt solid #cbd5e1;
-      border-right: 3pt solid #229ed9;
-      border-radius: 2mm;
+      margin-top: 4mm;
+      padding: 2mm 0;
+      background: #ffffff;
+      border-bottom: 0.6pt solid #e2e8f0;
     }
     .meta-right { display: flex; flex-direction: column; gap: 1mm; }
-    .meta-line { display: flex; align-items: center; gap: 6px; font-size: 9.6pt; }
+    .meta-line { display: flex; align-items: center; gap: 6px; font-size: 9.8pt; }
     .meta-lbl { font-weight: 700; color: #0b1f3a; min-width: 44px; }
     .meta-val { font-family: "PNU", "Consolas", sans-serif; font-weight: 700; color: #0f172a; }
     .meta-left { text-align: left; }
     .doc-badge {
       display: inline-block;
-      background: #0b1f3a;
-      color: #f3d27a;
-      font-size: 8pt;
+      background: #ffffff;
+      color: #0b1f3a;
+      font-size: 8.2pt;
       font-weight: 700;
       padding: 1mm 3mm;
       border-radius: 1.5mm;
-      border: 0.5pt solid #c59b38;
+      border: 0.8pt solid #0b1f3a;
     }
     .vol-ref {
-      margin-top: 1mm;
-      font-size: 8.2pt;
+      margin-top: 1.2mm;
+      font-size: 8.4pt;
       font-weight: 700;
       color: #475569;
     }
@@ -495,69 +455,70 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
     /* البسملة والعنوان */
     .title-area {
       text-align: center;
-      margin-top: 3.2mm;
+      margin-top: 4mm;
+      background: #ffffff;
     }
     .bismillah {
-      font-size: 10.8pt;
+      font-size: 11pt;
       font-weight: 700;
       color: #334155;
-      margin-bottom: 2mm;
+      margin-bottom: 2.5mm;
     }
     .subject-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4mm;
-      padding: 1.5mm 7mm;
+      padding: 1.6mm 8mm;
       border-top: 1.4pt solid #0b1f3a;
       border-bottom: 1.4pt solid #0b1f3a;
-      background: linear-gradient(90deg, transparent 0%, #f0f9ff 20%, #f0f9ff 80%, transparent 100%);
+      background: #ffffff;
     }
     .subject-rule {
       width: 9mm;
       height: 1.5pt;
-      background: #c59b38;
+      background: #229ed9;
       display: inline-block;
     }
     .subject-title {
       margin: 0;
-      font-size: 16pt;
+      font-size: 16.5pt;
       font-weight: 700;
       color: #0b1f3a;
       letter-spacing: 0.2px;
     }
 
-    /* المخاطَب */
+    /* المخاطَب (خلفية بيضاء صافية بخط جانبي رسمي أنيق) */
     .recipient-box {
-      margin-top: 3.8mm;
+      margin-top: 4.5mm;
       padding: 2.6mm 4.5mm;
-      background: linear-gradient(270deg, #f0f9ff 0%, #ffffff 70%);
-      border-right: 3.5pt solid #0b1f3a;
-      border-top: 0.6pt solid #bae6fd;
-      border-bottom: 0.6pt solid #bae6fd;
-      border-left: 0.6pt solid #e2e8f0;
-      border-radius: 1.8mm;
+      background: #ffffff;
+      border-right: 3pt solid #0b1f3a;
+      border-top: 0.6pt solid #cbd5e1;
+      border-bottom: 0.6pt solid #cbd5e1;
+      border-left: 0.6pt solid #cbd5e1;
+      border-radius: 1.5mm;
     }
     .recipient-line {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       gap: 6px;
-      font-size: 13pt;
+      font-size: 13.2pt;
       font-weight: 700;
       color: #0b1f3a;
     }
-    .recipient-prefix { color: #475569; font-size: 11.5pt; }
+    .recipient-prefix { color: #475569; font-size: 11.8pt; }
     .recipient-name {
-      color: #0369a1;
-      font-size: 14.5pt;
-      border-bottom: 1.5pt solid #c59b38;
+      color: #0284c7;
+      font-size: 14.8pt;
+      border-bottom: 1.4pt solid #229ed9;
       padding-bottom: 1px;
     }
-    .recipient-honorific { color: #0b1f3a; font-size: 12pt; }
+    .recipient-honorific { color: #0b1f3a; font-size: 12.2pt; }
     .recipient-role {
       margin-top: 1.2mm;
-      font-size: 9.4pt;
+      font-size: 9.5pt;
       font-weight: 700;
       color: #475569;
     }
@@ -565,29 +526,30 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
     /* متن الكتاب الرسمي */
     .letter-body {
       flex: 1;
-      margin-top: 3.6mm;
-      font-size: 11pt;
-      line-height: 1.8;
+      margin-top: 4.5mm;
+      font-size: 11.4pt;
+      line-height: 1.9;
       color: #0f172a;
       text-align: justify;
+      background: #ffffff;
     }
     .greeting {
-      font-size: 11.6pt;
+      font-size: 12pt;
       font-weight: 700;
       color: #0b1f3a;
-      margin-bottom: 2.2mm;
+      margin-bottom: 2.6mm;
     }
     .letter-body p {
-      margin: 0 0 2.8mm;
+      margin: 0 0 3.4mm;
       text-indent: 7mm;
     }
     .highlight-comm {
-      color: #0369a1;
+      color: #0284c7;
     }
     .closing {
-      margin-top: 3.2mm;
+      margin-top: 4.5mm;
       text-align: center;
-      font-size: 11.6pt;
+      font-size: 12pt;
       font-weight: 700;
       color: #0b1f3a;
     }
@@ -600,17 +562,18 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       gap: 8mm;
       margin-top: 2mm;
       padding-bottom: 2.5mm;
+      background: #ffffff;
     }
     .copies-qr-col {
       display: flex;
       flex-direction: column;
-      gap: 2.4mm;
+      gap: 2.6mm;
       max-width: 84mm;
     }
     .copies-box {
-      font-size: 8.2pt;
+      font-size: 8.4pt;
       color: #334155;
-      line-height: 1.52;
+      line-height: 1.55;
     }
     .copies-head {
       font-weight: 700;
@@ -629,8 +592,8 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       gap: 2.2mm;
       padding: 1.4mm 2.2mm;
       border: 0.6pt solid #cbd5e1;
-      border-radius: 2mm;
-      background: #f8fafc;
+      border-radius: 1.8mm;
+      background: #ffffff;
       width: fit-content;
     }
     .qr-verify img {
@@ -643,7 +606,7 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       border-radius: 1.2mm;
     }
     .qr-meta { line-height: 1.38; }
-    .qr-title { font-size: 7.5pt; font-weight: 700; color: #0b1f3a; }
+    .qr-title { font-size: 7.6pt; font-weight: 700; color: #0b1f3a; }
     .qr-sub { font-size: 7pt; font-family: "PNU", "Consolas", sans-serif; color: #475569; font-weight: 700; }
 
     .signatory-col {
@@ -652,7 +615,7 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       padding-left: 2mm;
     }
     .stamp-space {
-      height: 12mm;
+      height: 14mm;
     }
     .sig-line {
       width: 56mm;
@@ -661,18 +624,18 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       margin: 0 auto 2mm;
     }
     .sig-name {
-      font-size: 12.4pt;
+      font-size: 12.6pt;
       font-weight: 700;
       color: #0b1f3a;
     }
     .sig-title {
-      font-size: 10pt;
+      font-size: 10.2pt;
       font-weight: 700;
       color: #0284c7;
       margin-top: 0.6mm;
     }
     .sig-org {
-      font-size: 8.2pt;
+      font-size: 8.3pt;
       font-weight: 700;
       color: #475569;
       margin-top: 0.8mm;
@@ -681,13 +644,14 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
     /* تذييل شركة المصدر الرسمي */
     .letter-footer {
       border-top: 1.4pt solid #0b1f3a;
-      padding-top: 2mm;
+      padding-top: 2.2mm;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6mm;
       font-size: 8.2pt;
       color: #334155;
+      background: #ffffff;
     }
     .ft-right strong { color: #0b1f3a; margin-left: 4px; }
     .ft-left {
