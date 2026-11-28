@@ -11,3 +11,4 @@ export {
   openBatchVolunteerBadgesPrintWindow,
   openBatchVolunteerCertificatesPrintWindow
 } from './print/volunteerBatchPrint';
+export { openMasdarVolunteerThanksLetterPrintWindow } from './print/masdarAppreciationLetterPrint';
