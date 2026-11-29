@@ -166,6 +166,13 @@ html.dark .frosted-glass {
   border: 1.5px solid rgba(186, 230, 253, 0.9);
 }
 
+html.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1.5px solid rgba(56, 189, 248, 0.25);
+}
+
 /* Bouncy 3D Playful Button Effect */
 .btn-playful {
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);

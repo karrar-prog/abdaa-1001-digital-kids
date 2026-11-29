@@ -15,7 +15,9 @@ import {
   Gamepad2,
   Camera,
   Lock,
-  Handshake
+  Handshake,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { isSoundEnabled, setSoundEnabled, playClickPop } from '../utils/soundEffects';
 import { EVENT_DETAILS, getActiveProjects } from '../data/eventData';
@@ -155,12 +157,24 @@ export default function Navbar({
 
           {/* Action Area */}
           <div className="hidden md:flex items-center gap-1.5 shrink-0">
+            {onToggleDarkMode && (
+              <button
+                type="button"
+                onClick={onToggleDarkMode}
+                className="p-2 rounded-full border transition-all duration-300 shadow-xs flex items-center justify-center cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-slate-700"
+                title={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}
+                aria-label="تبديل الوضع الليلي والنهاري"
+              >
+                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+            )}
+
             <button
               onClick={handleToggleSound}
               className={`p-2 rounded-full border transition-all duration-300 shadow-xs flex items-center justify-center cursor-pointer ${
                 soundOn
-                  ? 'bg-sky-50 text-sky-600 border-sky-200'
-                  : 'bg-slate-100 text-slate-400 border-slate-200'
+                  ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-300 border-sky-200 dark:border-sky-800'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700'
               }`}
               title={soundOn ? 'كتم المؤثرات الصوتية التفاعلية' : 'تشغيل المؤثرات الصوتية التفاعلية'}
               aria-label="تبديل الصوت"
@@ -208,12 +222,23 @@ export default function Navbar({
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-1.5">
+            {onToggleDarkMode && (
+              <button
+                type="button"
+                onClick={onToggleDarkMode}
+                className="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                title={darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}
+                aria-label="تبديل الوضع الليلي والنهاري"
+              >
+                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+            )}
             <button
               onClick={onOpenRSVP}
               className={
                 EVENT_DETAILS.rsvpClosed
-                  ? 'md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-slate-100 border border-slate-300 whitespace-nowrap'
+                  ? 'md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 whitespace-nowrap'
                   : 'md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 shadow-sm whitespace-nowrap'
               }
             >

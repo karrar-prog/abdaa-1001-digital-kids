@@ -154,7 +154,7 @@ export default function OperationsDataTabs({
 
   const handlePrintMasdarThanksLetter = async (targetList = volPrintTargets) => {
     if (!targetList.length || volPrintBusy.active) return;
-    setVolPrintBusy({ active: true, label: 'تجهيز كتاب الشكر الرسمي باسم شركة المصدر (A4)', done: 0, total: targetList.length });
+    setVolPrintBusy({ active: true, label: 'تجهيز شهادات الشكر والتقدير باسم شركة المصدر (A4 عرضي)', done: 0, total: targetList.length });
     try {
       await openMasdarVolunteerThanksLetterPrintWindow(targetList, {}, (done, total) => {
         setVolPrintBusy((prev) => ({ ...prev, done, total }));
@@ -349,7 +349,7 @@ export default function OperationsDataTabs({
                       className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 disabled:opacity-50 text-white font-alexandria font-black text-xs inline-flex items-center gap-1.5 shadow-md border border-sky-300/40 cursor-pointer transition"
                     >
                       <ScrollText className="w-4 h-4" />
-                      <span>كتاب شكر — شركة المصدر ({volPrintTargets.length})</span>
+                      <span>شهادات شكر — شركة المصدر ({volPrintTargets.length})</span>
                     </button>
                   </div>
 
@@ -455,7 +455,7 @@ export default function OperationsDataTabs({
                                   type="button"
                                   onClick={() => handlePrintMasdarThanksLetter([v])}
                                   className="p-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white transition cursor-pointer"
-                                  title="طباعة كتاب شكر رسمي — شركة المصدر فقط (خلفية بيضاء A4)"
+                                  title="طباعة شهادة شكر وتقدير — شركة المصدر فقط (A4 عرضي خلفية بيضاء)"
                                 >
                                   <ScrollText className="w-3.5 h-3.5" />
                                 </button>

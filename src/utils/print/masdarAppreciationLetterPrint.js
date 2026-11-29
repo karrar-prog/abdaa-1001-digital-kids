@@ -1,4 +1,4 @@
-// محرك طباعة كتاب الشكر والتقدير الرسمي باسم شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات (A4 عمودي)
+// محرك طباعة شهادة الشكر والتقدير الرسمية باسم شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات (A4 عرضي — خلفية بيضاء صافية 100%)
 import { escapeHtml } from './printHelpers';
 import { generateOfficialQrDataUrl } from '../qrVerify';
 
@@ -17,19 +17,19 @@ function getTodayFormatted() {
 }
 
 /**
- * طباعة كتاب شكر وتقدير رسمي ورصين باسم شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات
- * يدعم الطباعة الفردية (متطوع واحد) أو الجماعية (صفحة A4 عمودية مستقلة لكل متطوع مع عدد متسلسل ورمز QR للتحقق)
+ * طباعة شهادة شكر وتقدير رسمية ورصينة باسم شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات فقط
+ * A4 عرضي (Landscape) • خلفية بيضاء صافية 100% • شعار شركة المصدر فقط • قابل للتعديل المباشر قبل الطباعة
  */
 export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = [], options = {}, onProgress) {
-  const win = window.open('', '_blank', 'width=1020,height=920');
+  const win = window.open('', '_blank', 'width=1180,height=860');
   if (!win) {
-    alert('يرجى السماح بالنوافذ المنبثقة (Popups) لطباعة كتاب الشكر والتقدير الرسمي.');
+    alert('يرجى السماح بالنوافذ المنبثقة (Popups) لطباعة شهادة الشكر والتقدير الرسمية.');
     return;
   }
 
   win.document.open();
   win.document.write(
-    '<html dir="rtl" lang="ar"><body style="font-family:Tahoma,sans-serif;text-align:center;padding:60px;background:#f8fafc"><h2>جارٍ تجهيز كتاب الشكر والتقدير الرسمي باسم شركة المصدر...</h2></body></html>'
+    '<html dir="rtl" lang="ar"><body style="font-family:Tahoma,sans-serif;text-align:center;padding:60px;background:#ffffff"><h2>جارٍ تجهيز شهادة الشكر والتقدير الرسمية باسم شركة المصدر (A4 عرضي)...</h2></body></html>'
   );
   win.document.close();
 
@@ -49,21 +49,21 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       slice.map(async (v, localIdx) => {
         const seqNum = startSerial + i + localIdx;
         const serialPadded = String(seqNum).padStart(3, '0');
-        const letterNumber = `${refPrefix}${serialPadded}`;
+        const certNumber = `${refPrefix}${serialPadded}`;
         const volCode = v.volunteer_code || `ABD-VOL-${serialPadded}`;
         const comm = shortenCommitteeLabel(v.committee || v.field_of_interest);
         const qr = await generateOfficialQrDataUrl(
           {
             type: 'id',
-            code: letterNumber,
+            code: certNumber,
             name: v.full_name || '',
-            role: 'كتاب شكر وتقدير رسمي — شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات',
+            role: 'شهادة شكر وتقدير — شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات',
             track: comm,
             extra: `كود المتطوع: ${volCode} • التاريخ: ${issueDate}`
           },
           180
         );
-        return { v, seqNum, serialPadded, letterNumber, volCode, comm, qr };
+        return { v, seqNum, certNumber, volCode, comm, qr };
       })
     );
     prepared.push(...batchResults);
@@ -71,125 +71,88 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
   }
 
   const pagesHtml = prepared
-    .map(({ v, seqNum, letterNumber, volCode, comm, qr }) => {
+    .map(({ v, seqNum, certNumber, volCode, comm, qr }) => {
       const safeName = escapeHtml(v.full_name || '');
       const safeComm = escapeHtml(comm);
-      const safeLetterNo = escapeHtml(letterNumber);
+      const safeCertNo = escapeHtml(certNumber);
       const safeVolCode = escapeHtml(volCode);
       const safeDate = escapeHtml(issueDate);
       const safeSigName = escapeHtml(signatoryName);
       const safeSigTitle = escapeHtml(signatoryTitle);
 
       return `
-        <section class="letter-page" data-seq="${seqNum}">
-          <!-- الإطار الرسمي الرصين بخلفية بيضاء صافية 100% -->
+        <section class="cert-page" data-seq="${seqNum}">
           <div class="outer-frame">
             <div class="inner-frame">
-              <!-- 1. الترويسة الرسمية المستقلة لشركة المصدر -->
-              <header class="letterhead">
-                <div class="lh-ar">
-                  <div class="lh-country">جمهورية العراق</div>
-                  <div class="lh-company">شركة المصدر</div>
-                  <div class="lh-dept">لتكنولوجيا المعلومات وتطوير البرمجيات</div>
-                  <div class="lh-office">مكتب الإدارة التنفيذية</div>
+              <span class="corner c-tr"></span>
+              <span class="corner c-tl"></span>
+              <span class="corner c-br"></span>
+              <span class="corner c-bl"></span>
+
+              <!-- 1. الترويسة العلوية بشعار شركة المصدر فقط -->
+              <header class="cert-header">
+                <div class="hdr-ar">
+                  <div class="hdr-company">شركة المصدر</div>
+                  <div class="hdr-sub">لتكنولوجيا المعلومات وتطوير البرمجيات</div>
                 </div>
 
-                <div class="lh-logo-box">
-                  <img src="${origin}/brand/masdar-logo-full-clean.png" alt="شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات" class="lh-logo" />
+                <div class="hdr-logo-wrap">
+                  <img src="${origin}/brand/masdar-logo-full-clean.png" alt="شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات" class="hdr-logo" />
                 </div>
 
-                <div class="lh-en" dir="ltr">
-                  <div class="lh-country-en">REPUBLIC OF IRAQ</div>
-                  <div class="lh-company-en">AL-MASDAR CO.</div>
-                  <div class="lh-dept-en">IT &amp; Software Development</div>
-                  <div class="lh-office-en">Executive Management Office</div>
+                <div class="hdr-en" dir="ltr">
+                  <div class="hdr-company-en">AL-MASDAR CO.</div>
+                  <div class="hdr-sub-en">IT &amp; Software Development</div>
                 </div>
               </header>
 
-              <!-- 2. شريط العدد والتاريخ الرسمي -->
-              <div class="meta-strip">
-                <div class="meta-right">
-                  <div class="meta-line">
-                    <span class="meta-lbl">العدد :</span>
-                    <span class="meta-val js-letter-no" contenteditable="true">${safeLetterNo}</span>
-                  </div>
-                  <div class="meta-line">
-                    <span class="meta-lbl">التاريخ :</span>
-                    <span class="meta-val js-letter-date" dir="ltr" contenteditable="true">${safeDate}</span>
-                  </div>
+              <!-- 2. عنوان الشهادة واسم المتطوع والنص الرصين -->
+              <div class="cert-center">
+                <div class="title-wrap">
+                  <span class="title-rule"></span>
+                  <h1 class="cert-title" contenteditable="true">شهادة شكر وتقدير</h1>
+                  <span class="title-rule"></span>
                 </div>
-                <div class="meta-left">
-                  <div class="doc-badge">كتاب شكر وتقدير رسمي — صادر عن شركة المصدر</div>
-                  <div class="vol-ref">الرقم التطوعي: <span dir="ltr">${safeVolCode}</span></div>
+
+                <div class="cert-intro" contenteditable="true">
+                  تتقدم <strong>شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات</strong> بخالص الشكر والتقدير إلى:
                 </div>
-              </div>
 
-              <!-- 3. البسملة والعنوان الرسمي للكتاب -->
-              <div class="title-area">
-                <div class="bismillah">بسم الله الرحمن الرحيم</div>
-                <div class="subject-wrap">
-                  <span class="subject-rule"></span>
-                  <h1 class="subject-title">م / كـتـاب شـكـر وتـقـديـر</h1>
-                  <span class="subject-rule"></span>
-                </div>
-              </div>
+                <div class="recipient-name" contenteditable="true">${safeName}</div>
 
-              <!-- 4. المخاطَب الرسمي -->
-              <div class="recipient-box" contenteditable="true">
-                <div class="recipient-line">
-                  <span class="recipient-prefix">إلى /</span>
-                  <span class="recipient-name">${safeName}</span>
-                  <span class="recipient-honorific">المحترم(ة)</span>
-                </div>
-                <div class="recipient-role">عضو ${safeComm} — فريق المتطوعين</div>
-              </div>
-
-              <!-- 5. نص الكتاب الرسمي الرصين -->
-              <div class="letter-body" contenteditable="true">
-                <div class="greeting">تحية طيبة وبعد،،،</div>
-
-                <p>
-                  تتقدم إدارة <strong>شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات</strong>
-                  بخالص الشكر ووافر التقدير والامتنان لجنابكم الكريم، تثميناً لجهودكم التطوعية الطيبة
-                  ومشاركتكم الفاعلة ضمن <strong class="highlight-comm">«${safeComm}»</strong>
-                  في تنظيم وإنجاح <strong>احتفالية تخرج الدفعة الأولى لمبادرة «1001 طفل رقمي»</strong>
-                  بتاريخ <strong>27 تشرين الثاني 2026</strong> في محافظة النجف الأشرف.
+                <p class="cert-body" contenteditable="true">
+                  تقديراً لجهودكم التطوعية الطيبة ومشاركتكم الفاعلة ضمن
+                  <strong class="comm-accent">«${safeComm}»</strong>
+                  في إنجاح احتفالية تخرج الدفعة الأولى لمبادرة «1001 طفل رقمي»
+                  في محافظة النجف الأشرف بتاريخ 27 تشرين الثاني 2026،
+                  متمنين لكم دوام التوفيق والعطاء.
                 </p>
-
-                <p>
-                  إن ما أبديتموه من التزامٍ وتعاونٍ وروحٍ إيجابيةٍ يعكس صورةً مشرقةً للعمل التطوعي،
-                  ويسهم في دعم الطاقات الشابة وخدمة المجتمع، وتعتز شركتنا بمشاركتكم الكريمة معنا.
-                </p>
-
-                <p>
-                  نتمنى لكم دوام التوفيق والنجاح، ومزيداً من التقدم والعطاء في مسيرتكم العلمية والعملية.
-                </p>
-
-                <div class="closing">مع فائق التقدير والاحترام...</div>
               </div>
 
-              <!-- 6. التوقيع التنفيذي والنسخ ورمز التحقق -->
-              <div class="bottom-grid">
-                <div class="copies-qr-col">
-                  <div class="copies-box">
-                    <div class="copies-head">نسخة منه إلى :</div>
-                    <ul>
-                      <li>المعني(ة) — مع التقدير.</li>
-                      <li>الإدارة التنفيذية / شركة المصدر — للحفظ.</li>
-                    </ul>
+              <!-- 3. التذييل والتوقيع والعدد ورمز التحقق -->
+              <div class="cert-bottom">
+                <div class="meta-block">
+                  <div class="meta-row">
+                    <span>العدد :</span>
+                    <strong class="js-cert-no" contenteditable="true">${safeCertNo}</strong>
                   </div>
-                  <div class="qr-verify">
-                    <img src="${qr}" alt="QR التوثيق الرسمي" />
-                    <div class="qr-meta">
-                      <div class="qr-title">توثيق إلكتروني رسمي</div>
-                      <div class="qr-sub">${safeLetterNo}</div>
-                      <div class="qr-sub">شركة المصدر • 2026</div>
-                    </div>
+                  <div class="meta-row">
+                    <span>التاريخ :</span>
+                    <strong class="js-cert-date" dir="ltr" contenteditable="true">${safeDate}</strong>
+                  </div>
+                  <div class="meta-row">
+                    <span>الرمز التطوعي :</span>
+                    <strong dir="ltr">${safeVolCode}</strong>
                   </div>
                 </div>
 
-                <div class="signatory-col">
-                  <div class="stamp-space"></div>
+                <div class="qr-block">
+                  <img src="${qr}" alt="QR التوثيق الرسمي" />
+                  <div class="qr-lbl js-qr-no">${safeCertNo}</div>
+                </div>
+
+                <div class="sig-block">
+                  <div class="sig-space"></div>
                   <div class="sig-line"></div>
                   <div class="sig-name js-sig-name" contenteditable="true">${safeSigName}</div>
                   <div class="sig-title js-sig-title" contenteditable="true">${safeSigTitle}</div>
@@ -197,17 +160,9 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
                 </div>
               </div>
 
-              <!-- 7. تذييل ورق شركة المصدر الرسمي -->
-              <footer class="letter-footer">
-                <div class="ft-right">
-                  <strong>شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات</strong>
-                  <span>• النجف الأشرف – جمهورية العراق</span>
-                </div>
-                <div class="ft-left" dir="ltr">
-                  <span>www.masdar.company</span>
-                  <span>•</span>
-                  <span>@masdar.iq</span>
-                </div>
+              <footer class="cert-footer">
+                <span>شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات • النجف الأشرف – العراق</span>
+                <span dir="ltr">www.masdar.company • @masdar.iq</span>
               </footer>
             </div>
           </div>
@@ -220,7 +175,7 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <title>كتاب شكر وتقدير رسمي — شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات (${list.length})</title>
+  <title>شهادات شكر وتقدير — شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات (${list.length})</title>
   <style>
     @font-face {
       font-family: "PNU";
@@ -238,7 +193,7 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       font-weight: 700;
     }
     @page {
-      size: A4 portrait;
+      size: A4 landscape;
       margin: 0;
     }
     * {
@@ -254,19 +209,19 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       color: #0f172a;
     }
 
-    /* شريط الأدوات والتحكم المباشر قبل الطباعة (لا يُطبع) */
+    /* شريط التحكم قبل الطباعة (لا يُطبع) */
     .toolbar {
-      max-width: 210mm;
-      margin: 0 auto 16px;
-      background: linear-gradient(135deg, #081c3a 0%, #0d2b57 100%);
+      max-width: 297mm;
+      margin: 0 auto 14px;
+      background: #081c3a;
       color: #ffffff;
-      padding: 13px 18px;
+      padding: 12px 18px;
       border-radius: 12px;
       border-bottom: 3px solid #229ed9;
-      box-shadow: 0 10px 28px rgba(8, 28, 58, 0.28);
+      box-shadow: 0 10px 26px rgba(8, 28, 58, 0.25);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .tb-top {
       display: flex;
@@ -283,13 +238,12 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       color: #ffffff;
       border: 1px solid #7dd3fc;
       border-radius: 8px;
-      padding: 9px 20px;
+      padding: 9px 22px;
       font-family: inherit;
       font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
     }
-    .btn-print:hover { filter: brightness(1.08); }
     .btn-close {
       background: transparent;
       color: #e2e8f0;
@@ -329,14 +283,14 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
-      width: 106px;
+      width: 108px;
     }
     .tb-field input.short-num { width: 52px; text-align: center; }
 
-    /* صفحة A4 عمودية مستقلة لكل كتاب شكر */
-    .letter-page {
-      width: 210mm;
-      height: 297mm;
+    /* صفحة A4 عرضية مستقلة لكل شهادة — خلفية بيضاء صافية 100% */
+    .cert-page {
+      width: 297mm;
+      height: 210mm;
       margin: 0 auto 18px;
       background: #ffffff;
       padding: 9mm;
@@ -344,341 +298,209 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
       page-break-after: always;
       break-after: page;
       overflow: hidden;
-      position: relative;
     }
-    .letter-page:last-child {
+    .cert-page:last-child {
       page-break-after: auto;
       break-after: auto;
     }
-
-    /* الإطار المزدوج الرصين بخلفية بيضاء صافية 100% بهوية شركة المصدر */
     .outer-frame {
       width: 100%;
       height: 100%;
-      border: 1.8pt solid #0b1f3a;
-      padding: 2mm;
-      position: relative;
+      border: 2.4pt solid #0b1f3a;
+      padding: 2.4mm;
       background: #ffffff;
     }
     .inner-frame {
       width: 100%;
       height: 100%;
-      border: 0.8pt solid #229ed9;
-      padding: 7.5mm 10.5mm 6mm;
+      border: 1pt solid #229ed9;
+      padding: 8mm 14mm 6mm;
+      background: #ffffff;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden;
-      background: #ffffff;
     }
 
-    /* الترويسة الرسمية لشركة المصدر */
-    .letterhead {
+    /* زوايا هندسية رصينة */
+    .corner {
+      position: absolute;
+      width: 9mm;
+      height: 9mm;
+      pointer-events: none;
+    }
+    .c-tr { top: 2.4mm; right: 2.4mm; border-top: 2pt solid #0b1f3a; border-right: 2pt solid #0b1f3a; }
+    .c-tl { top: 2.4mm; left: 2.4mm; border-top: 2pt solid #0b1f3a; border-left: 2pt solid #0b1f3a; }
+    .c-br { bottom: 2.4mm; right: 2.4mm; border-bottom: 2pt solid #0b1f3a; border-right: 2pt solid #0b1f3a; }
+    .c-bl { bottom: 2.4mm; left: 2.4mm; border-bottom: 2pt solid #0b1f3a; border-left: 2pt solid #0b1f3a; }
+
+    /* الترويسة */
+    .cert-header {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 5mm;
-      padding-bottom: 3.5mm;
-      border-bottom: 1.8pt solid #0b1f3a;
+      gap: 8mm;
+      padding-bottom: 4mm;
+      border-bottom: 1.5pt solid #0b1f3a;
       position: relative;
       background: #ffffff;
     }
-    .letterhead::after {
+    .cert-header::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -4pt;
-      height: 1pt;
+      bottom: -3.8pt;
+      height: 0.9pt;
       background: #229ed9;
     }
-    .lh-ar { text-align: right; line-height: 1.4; }
-    .lh-country { font-size: 8.8pt; font-weight: 700; color: #475569; }
-    .lh-company { font-size: 13.2pt; font-weight: 700; color: #0b1f3a; }
-    .lh-dept { font-size: 9pt; font-weight: 700; color: #0284c7; }
-    .lh-office { font-size: 8.2pt; font-weight: 500; color: #64748b; margin-top: 1px; }
+    .hdr-ar { text-align: right; line-height: 1.35; }
+    .hdr-company { font-size: 14pt; font-weight: 700; color: #0b1f3a; }
+    .hdr-sub { font-size: 9.5pt; font-weight: 700; color: #0284c7; }
+    .hdr-logo-wrap { display: flex; align-items: center; justify-content: center; background: #ffffff; }
+    .hdr-logo { height: 17.5mm; width: auto; object-fit: contain; display: block; }
+    .hdr-en { text-align: left; line-height: 1.35; }
+    .hdr-company-en { font-size: 12.5pt; font-weight: 700; color: #0b1f3a; letter-spacing: 0.5px; }
+    .hdr-sub-en { font-size: 8.8pt; font-weight: 700; color: #0284c7; }
 
-    .lh-logo-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1mm 2mm;
-      background: #ffffff;
-    }
-    .lh-logo {
-      height: 16.5mm;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .lh-en { text-align: left; line-height: 1.4; }
-    .lh-country-en { font-size: 7.6pt; font-weight: 700; color: #475569; letter-spacing: 0.6px; }
-    .lh-company-en { font-size: 11.4pt; font-weight: 700; color: #0b1f3a; letter-spacing: 0.4px; }
-    .lh-dept-en { font-size: 8.2pt; font-weight: 700; color: #0284c7; }
-    .lh-office-en { font-size: 7.5pt; font-weight: 500; color: #64748b; margin-top: 1px; }
-
-    /* شريط العدد والتاريخ (خلفية بيضاء صافية بدون تظليل) */
-    .meta-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4mm;
-      padding: 2mm 0;
-      background: #ffffff;
-      border-bottom: 0.6pt solid #e2e8f0;
-    }
-    .meta-right { display: flex; flex-direction: column; gap: 1mm; }
-    .meta-line { display: flex; align-items: center; gap: 6px; font-size: 9.8pt; }
-    .meta-lbl { font-weight: 700; color: #0b1f3a; min-width: 44px; }
-    .meta-val { font-family: "PNU", "Consolas", sans-serif; font-weight: 700; color: #0f172a; }
-    .meta-left { text-align: left; }
-    .doc-badge {
-      display: inline-block;
-      background: #ffffff;
-      color: #0b1f3a;
-      font-size: 8.2pt;
-      font-weight: 700;
-      padding: 1mm 3mm;
-      border-radius: 1.5mm;
-      border: 0.8pt solid #0b1f3a;
-    }
-    .vol-ref {
-      margin-top: 1.2mm;
-      font-size: 8.4pt;
-      font-weight: 700;
-      color: #475569;
-    }
-    .vol-ref span { font-family: "Consolas", monospace; color: #0284c7; }
-
-    /* البسملة والعنوان */
-    .title-area {
-      text-align: center;
-      margin-top: 4mm;
-      background: #ffffff;
-    }
-    .bismillah {
-      font-size: 11pt;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 2.5mm;
-    }
-    .subject-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4mm;
-      padding: 1.6mm 8mm;
-      border-top: 1.4pt solid #0b1f3a;
-      border-bottom: 1.4pt solid #0b1f3a;
-      background: #ffffff;
-    }
-    .subject-rule {
-      width: 9mm;
-      height: 1.5pt;
-      background: #229ed9;
-      display: inline-block;
-    }
-    .subject-title {
-      margin: 0;
-      font-size: 16.5pt;
-      font-weight: 700;
-      color: #0b1f3a;
-      letter-spacing: 0.2px;
-    }
-
-    /* المخاطَب (خلفية بيضاء صافية بخط جانبي رسمي أنيق) */
-    .recipient-box {
-      margin-top: 4.5mm;
-      padding: 2.6mm 4.5mm;
-      background: #ffffff;
-      border-right: 3pt solid #0b1f3a;
-      border-top: 0.6pt solid #cbd5e1;
-      border-bottom: 0.6pt solid #cbd5e1;
-      border-left: 0.6pt solid #cbd5e1;
-      border-radius: 1.5mm;
-    }
-    .recipient-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px;
-      font-size: 13.2pt;
-      font-weight: 700;
-      color: #0b1f3a;
-    }
-    .recipient-prefix { color: #475569; font-size: 11.8pt; }
-    .recipient-name {
-      color: #0284c7;
-      font-size: 14.8pt;
-      border-bottom: 1.4pt solid #229ed9;
-      padding-bottom: 1px;
-    }
-    .recipient-honorific { color: #0b1f3a; font-size: 12.2pt; }
-    .recipient-role {
-      margin-top: 1.2mm;
-      font-size: 9.5pt;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    /* متن الكتاب الرسمي */
-    .letter-body {
+    /* قلب الشهادة */
+    .cert-center {
       flex: 1;
-      margin-top: 4.5mm;
-      font-size: 11.4pt;
-      line-height: 1.9;
-      color: #0f172a;
-      text-align: justify;
-      background: #ffffff;
-    }
-    .greeting {
-      font-size: 12pt;
-      font-weight: 700;
-      color: #0b1f3a;
-      margin-bottom: 2.6mm;
-    }
-    .letter-body p {
-      margin: 0 0 3.4mm;
-      text-indent: 7mm;
-    }
-    .highlight-comm {
-      color: #0284c7;
-    }
-    .closing {
-      margin-top: 4.5mm;
-      text-align: center;
-      font-size: 12pt;
-      font-weight: 700;
-      color: #0b1f3a;
-    }
-
-    /* التوقيع والنسخ والـ QR */
-    .bottom-grid {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8mm;
-      margin-top: 2mm;
-      padding-bottom: 2.5mm;
-      background: #ffffff;
-    }
-    .copies-qr-col {
       display: flex;
       flex-direction: column;
-      gap: 2.6mm;
-      max-width: 84mm;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2mm 6mm;
+      background: #ffffff;
     }
-    .copies-box {
-      font-size: 8.4pt;
-      color: #334155;
-      line-height: 1.55;
-    }
-    .copies-head {
-      font-weight: 700;
-      color: #0b1f3a;
-      text-decoration: underline;
-      margin-bottom: 0.8mm;
-    }
-    .copies-box ul {
-      margin: 0;
-      padding: 0 14px 0 0;
-      list-style: disc;
-    }
-    .qr-verify {
+    .title-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 2.2mm;
-      padding: 1.4mm 2.2mm;
-      border: 0.6pt solid #cbd5e1;
-      border-radius: 1.8mm;
-      background: #ffffff;
-      width: fit-content;
+      gap: 6mm;
+      margin-bottom: 4.5mm;
     }
-    .qr-verify img {
-      width: 15.5mm;
-      height: 15.5mm;
+    .title-rule {
+      width: 20mm;
+      height: 1.6pt;
+      background: #229ed9;
+      display: inline-block;
+    }
+    .cert-title {
+      margin: 0;
+      font-size: 27pt;
+      font-weight: 700;
+      color: #0b1f3a;
+      letter-spacing: 0.3px;
+    }
+    .cert-intro {
+      font-size: 13pt;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 3.5mm;
+    }
+    .cert-intro strong { color: #0b1f3a; font-weight: 700; }
+    .recipient-name {
+      font-size: 29pt;
+      font-weight: 700;
+      color: #0284c7;
+      border-bottom: 2pt solid #0b1f3a;
+      padding: 0 14mm 2mm;
+      margin-bottom: 4.5mm;
+      line-height: 1.3;
+    }
+    .cert-body {
+      margin: 0;
+      max-width: 224mm;
+      font-size: 13.2pt;
+      line-height: 1.9;
+      color: #0f172a;
+      font-weight: 500;
+    }
+    .comm-accent {
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    /* التوقيع والعدد والـ QR */
+    .cert-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 8mm;
+      padding: 0 4mm 2.5mm;
+      background: #ffffff;
+    }
+    .meta-block {
+      text-align: right;
+      font-size: 9.6pt;
+      line-height: 1.75;
+      color: #334155;
+    }
+    .meta-row { display: flex; align-items: center; gap: 6px; }
+    .meta-row span { color: #64748b; font-weight: 700; }
+    .meta-row strong { color: #0b1f3a; font-family: "PNU", "Consolas", sans-serif; }
+
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .qr-block img {
+      width: 19mm;
+      height: 19mm;
       display: block;
       background: #ffffff;
-      padding: 0.5mm;
-      border: 0.5pt solid #229ed9;
-      border-radius: 1.2mm;
+      padding: 1mm;
+      border: 0.8pt solid #229ed9;
+      border-radius: 1.8mm;
     }
-    .qr-meta { line-height: 1.38; }
-    .qr-title { font-size: 7.6pt; font-weight: 700; color: #0b1f3a; }
-    .qr-sub { font-size: 7pt; font-family: "PNU", "Consolas", sans-serif; color: #475569; font-weight: 700; }
+    .qr-lbl {
+      margin-top: 1mm;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #475569;
+      font-family: "PNU", "Consolas", sans-serif;
+    }
 
-    .signatory-col {
-      width: 78mm;
+    .sig-block {
       text-align: center;
-      padding-left: 2mm;
+      justify-self: end;
+      width: 78mm;
     }
-    .stamp-space {
-      height: 14mm;
-    }
+    .sig-space { height: 10mm; }
     .sig-line {
-      width: 56mm;
-      height: 0;
+      width: 58mm;
       border-top: 1.2pt solid #0b1f3a;
       margin: 0 auto 2mm;
     }
-    .sig-name {
-      font-size: 12.6pt;
-      font-weight: 700;
-      color: #0b1f3a;
-    }
-    .sig-title {
-      font-size: 10.2pt;
-      font-weight: 700;
-      color: #0284c7;
-      margin-top: 0.6mm;
-    }
-    .sig-org {
-      font-size: 8.3pt;
-      font-weight: 700;
-      color: #475569;
-      margin-top: 0.8mm;
-    }
+    .sig-name { font-size: 13pt; font-weight: 700; color: #0b1f3a; }
+    .sig-title { font-size: 10pt; font-weight: 700; color: #0284c7; margin-top: 0.5mm; }
+    .sig-org { font-size: 8.5pt; font-weight: 700; color: #475569; margin-top: 0.6mm; }
 
-    /* تذييل شركة المصدر الرسمي */
-    .letter-footer {
-      border-top: 1.4pt solid #0b1f3a;
-      padding-top: 2.2mm;
+    .cert-footer {
+      border-top: 0.8pt solid #cbd5e1;
+      padding-top: 2mm;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6mm;
-      font-size: 8.2pt;
-      color: #334155;
-      background: #ffffff;
-    }
-    .ft-right strong { color: #0b1f3a; margin-left: 4px; }
-    .ft-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: "Consolas", "PNU", sans-serif;
+      font-size: 8.4pt;
       font-weight: 700;
-      color: #0284c7;
+      color: #475569;
+      background: #ffffff;
     }
 
     [contenteditable="true"]:focus {
       outline: 1.5px dashed #229ed9;
-      background: #f0f9ff;
-      border-radius: 3px;
+      border-radius: 4px;
     }
 
     @media print {
       body { background: #ffffff; padding: 0; margin: 0; }
       .toolbar { display: none !important; }
-      .letter-page {
-        margin: 0;
-        box-shadow: none;
-        width: 210mm;
-        height: 297mm;
-      }
-      [contenteditable="true"]:focus { outline: none; background: transparent; }
+      .cert-page { margin: 0; box-shadow: none; width: 297mm; height: 210mm; }
+      [contenteditable="true"]:focus { outline: none; }
     }
   </style>
 </head>
@@ -686,11 +508,11 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
   <div class="toolbar">
     <div class="tb-top">
       <div>
-        <div class="tb-title">كتاب الشكر والتقدير الرسمي — شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات (${list.length} ${list.length === 1 ? 'كتاب' : 'كتاباً'})</div>
-        <div class="tb-sub">ورق A4 عمودي • يمكنك تعديل العدد والتاريخ والموقّع أدناه أو النقر على أي نص في الكتاب لتعديله قبل الطباعة أو الحفظ كـ PDF</div>
+        <div class="tb-title">شهادة الشكر والتقدير الرسمية — شركة المصدر لتكنولوجيا المعلومات وتطوير البرمجيات (${list.length} ${list.length === 1 ? 'شهادة' : 'شهادة'})</div>
+        <div class="tb-sub">ورق A4 عرضي (Landscape) • خلفية بيضاء صافية 100% • شعار شركة المصدر فقط • انقر على أي نص للتعديل قبل الطباعة</div>
       </div>
       <div class="tb-actions">
-        <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF (A4)</button>
+        <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF (A4 عرضي)</button>
         <button class="btn-close" onclick="window.close()">إغلاق</button>
       </div>
     </div>
@@ -734,16 +556,15 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
         const dateVal = (inpDate.value || '').trim();
         const sigName = (inpSigName.value || '').trim();
         const sigTitle = (inpSigTitle.value || '').trim();
-        const pages = document.querySelectorAll('.letter-page');
-        pages.forEach(function (pg, idx) {
+        document.querySelectorAll('.cert-page').forEach(function (pg, idx) {
           const code = prefix + String(start + idx).padStart(3, '0');
-          const noEl = pg.querySelector('.js-letter-no');
-          const dateEl = pg.querySelector('.js-letter-date');
-          const qrSub = pg.querySelector('.qr-sub');
+          const noEl = pg.querySelector('.js-cert-no');
+          const qrEl = pg.querySelector('.js-qr-no');
+          const dateEl = pg.querySelector('.js-cert-date');
           const sigN = pg.querySelector('.js-sig-name');
           const sigT = pg.querySelector('.js-sig-title');
           if (noEl) noEl.textContent = code;
-          if (qrSub) qrSub.textContent = code;
+          if (qrEl) qrEl.textContent = code;
           if (dateEl) dateEl.textContent = dateVal;
           if (sigN) sigN.textContent = sigName;
           if (sigT) sigT.textContent = sigTitle;

@@ -379,20 +379,36 @@ export default function App() {
     setIsStageOpen(true);
   };
 
-  // تثبيت الواجهة على الوضع النهاري المشرق لجميع الزوار ومسح أي تفضيل ليلي قديم مخزّن في المتصفح
-  const darkMode = false;
-  useEffect(() => {
-    document.documentElement.classList.remove('dark');
+  // تفعيل التبديل بين الوضع النهاري والليلي مع حفظ اختيار المستخدم (الوضع النهاري افتراضي عند أول زيارة)
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
     try {
-      localStorage.removeItem('abdaa_theme_v2');
-      localStorage.removeItem('abdaa_theme');
-      localStorage.setItem('abdaa_theme_v3', 'light');
+      const saved = localStorage.getItem('abdaa_theme_v4');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
     } catch {
       // ignore
     }
-  }, []);
+    return false;
+  });
 
-  const toggleDarkMode = () => {};
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('abdaa_theme_v4', darkMode ? 'dark' : 'light');
+    } catch {
+      // ignore
+    }
+  }, [darkMode]);
+
+  const toggleDarkMode = useCallback(() => {
+    setDarkMode((prev) => !prev);
+  }, []);
 
   // صفحة لوحة التحكم السحابية المستقلة بملء الشاشة (/admin)
   if (isAdminOpen) {
