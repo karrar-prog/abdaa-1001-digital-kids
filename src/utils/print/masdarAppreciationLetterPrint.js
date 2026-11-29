@@ -71,9 +71,8 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
   }
 
   const pagesHtml = prepared
-    .map(({ v, seqNum, certNumber, volCode, comm, qr }) => {
+    .map(({ v, seqNum, certNumber, volCode, qr }) => {
       const safeName = escapeHtml(v.full_name || '');
-      const safeComm = escapeHtml(comm);
       const safeCertNo = escapeHtml(certNumber);
       const safeVolCode = escapeHtml(volCode);
       const safeDate = escapeHtml(issueDate);
@@ -121,9 +120,8 @@ export async function openMasdarVolunteerThanksLetterPrintWindow(volunteers = []
                 <div class="recipient-name" contenteditable="true">${safeName}</div>
 
                 <p class="cert-body" contenteditable="true">
-                  تقديراً لجهودكم التطوعية الطيبة ومشاركتكم الفاعلة ضمن
-                  <strong class="comm-accent">«${safeComm}»</strong>
-                  في إنجاح احتفالية تخرج الدفعة الأولى لمبادرة «1001 طفل رقمي»
+                  تقديراً لجهودكم التطوعية الطيبة ومشاركتكم الفاعلة في إنجاح
+                  <strong class="comm-accent">احتفالية تخرج الدفعة الأولى من مبادرة «1001 طفل رقمي»</strong>
                   في محافظة النجف الأشرف بتاريخ 27 تشرين الثاني 2026،
                   متمنين لكم دوام التوفيق والعطاء.
                 </p>

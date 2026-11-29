@@ -806,10 +806,9 @@ export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [],
   }
 
   const certsHtml = prepared
-    .map(({ v, code, comm, qr }) => {
+    .map(({ v, code, qr }) => {
       const safeName = escapeHtml(v.full_name || '');
       const safeCode = escapeHtml(code);
-      const safeComm = escapeHtml(comm);
       return `
         <div class="cert-page">
           <div class="cert-border">
@@ -827,9 +826,8 @@ export async function openBatchVolunteerCertificatesPrintWindow(volunteers = [],
               <div class="c-intro">يتقدم نادي أبدع للمهارات الذكية بخالص الشكر والتقدير إلى المتطوع(ة):</div>
               <div class="c-name">${safeName}</div>
               <div class="c-body">
-                تقديراً وعرفاناً للجهود التطوعية والتنظيمية المخلصة والمشاركة الفاعلة ضمن
-                <strong class="c-comm">«${safeComm}»</strong>
-                في إنجاح احتفالية تخرج الدفعة الأولى من <strong>مبادرة «1001» طفل رقمي</strong>
+                تقديراً وعرفاناً للجهود التطوعية والتنظيمية المخلصة والمشاركة الفاعلة في إنجاح
+                <strong class="c-comm">احتفالية تخرج الدفعة الأولى من مبادرة «1001 طفل رقمي»</strong>
                 في قصر الثقافة – النجف الأشرف بتاريخ 27 تشرين الثاني 2026، سائلين الله لكم دوام التوفيق والعطاء.
               </div>
 
